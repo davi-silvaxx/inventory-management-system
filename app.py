@@ -1,9 +1,14 @@
-from conexao import connect_to_database
+from flask import Flask, render_template
 
-try:
-    connection = connect_to_database()
-    if connection.is_connected():
-        print("Connection to the database was successful!")
-except Exception as e:
-    print(f"An error occurred: {e}")
-    print("Failed to connect to the database.")    
+app = Flask(__name__)
+
+@app.route('/')
+def login():
+    return render_template('login.html')
+
+@app.route('/products')
+def products():
+    return render_template('products.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
