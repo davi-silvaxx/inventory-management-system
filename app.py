@@ -7,6 +7,12 @@ def login():
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
+
+        if email == 'admin@example.com' and password == '123456':
+            print('User found!')
+        else:
+            print('User not found!')
+
     return render_template('login.html')
 
 @app.route('/products')
