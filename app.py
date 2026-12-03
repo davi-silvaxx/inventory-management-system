@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+from conexao import connect_to_database
 
 app = Flask(__name__)
 
@@ -8,10 +9,20 @@ def login():
         email = request.form['email']
         password = request.form['password']
 
-        if email == 'admin@example.com' and password == '123456':
-            print('User found!')
-        else:
+        connection = connect_to_database()
+        cursor = connection.cursor(dictionary=True)
+        cursor.execute(
+            "SELECT * FROM Users WHERE email = %s",
+            (email,)
+        )
+        user = cursor.fetchone()
+        if user is None:
             print('User not found!')
+        else:
+            if password == user['password']:
+                print('Login successful!')
+            else:
+                print('Incorrect password')
 
     return render_template('login.html')
 
